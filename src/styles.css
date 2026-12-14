@@ -3455,3 +3455,209 @@ body {
     min-height: 470px;
   }
 }
+
+/* Mood page: optional local photo upload */
+.mood-photo-upload {
+  margin: 22px auto 0;
+  max-width: 620px;
+}
+.mood-photo-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.mood-photo-drop {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px 18px;
+  border: 1px dashed color-mix(in srgb, var(--accent) 42%, var(--line));
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--accent) 3%, var(--surface-2));
+  cursor: pointer;
+  transition: border-color .2s, background .2s, transform .2s;
+  text-align: right;
+}
+.mood-photo-drop:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface-2));
+  transform: translateY(-1px);
+}
+.mood-photo-input:focus-visible + .mood-photo-drop {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.mood-photo-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent-text);
+}
+.mood-photo-copy {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+.mood-photo-copy b { font-size: 13px; }
+.mood-photo-copy small { color: var(--muted); font-size: 11px; }
+.mood-photo-browse { padding: 9px 13px; font-size: 12px; }
+.mood-photo-preview {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface-2);
+}
+.mood-photo-preview > img {
+  width: 68px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+.mood-photo-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  min-width: 0;
+  flex: 1;
+  color: var(--accent-text);
+}
+.mood-photo-details span {
+  max-width: 100%;
+  color: var(--text);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mood-photo-details small { color: var(--muted); font-size: 11px; }
+.mood-photo-remove {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+}
+.mood-photo-remove:hover { color: var(--danger); border-color: var(--danger); }
+.mood-photo-change { margin-inline-start: auto; font-size: 11px; padding: 8px 10px; }
+@media (max-width: 560px) {
+  .mood-photo-drop { flex-wrap: wrap; padding: 14px; gap: 11px; }
+  .mood-photo-browse { width: 100%; }
+  .mood-photo-preview { align-items: flex-start; padding: 12px; padding-top: 40px; flex-wrap: wrap; }
+  .mood-photo-change { width: 100%; }
+}
+
+/* Optional multimodal mood inputs — reuse the project's surface and accent tokens. */
+.mood-media-tools { display:grid; gap:14px; max-width:620px; margin:22px auto 0; }
+.mood-camera-panel,.mood-audio-panel { border:1px solid var(--line); background:var(--surface-2); border-radius:16px; padding:15px; }
+.mood-media-action { display:inline-flex; align-items:center; justify-content:center; gap:8px; }
+.mood-camera-live { display:grid; gap:12px; margin-top:12px; }
+.mood-camera-live video { width:100%; max-height:300px; object-fit:contain; background:#09090d; border-radius:12px; }
+.mood-audio-heading,.mood-audio-actions { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.mood-audio-heading small { color:var(--muted); }
+.mood-audio-actions { margin-top:12px; }
+.mood-audio-preview { position:relative; display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:12px; padding:10px; border:1px solid var(--line); border-radius:12px; }
+.mood-audio-preview audio { max-width:100%; width: min(360px,100%); }
+.mood-audio-preview span { color:var(--muted); font-size:12px; overflow-wrap:anywhere; }
+.mood-media-error { color:var(--danger, #ef6464); font-size:13px; }
+@media(max-width:560px) { .mood-media-tools { margin-top:16px; } .mood-camera-panel,.mood-audio-panel { padding:12px; } }
+
+.mood-media-tools { max-width: 700px; gap: 18px; }
+.mood-camera-panel,.mood-audio-panel { border-radius: 20px; padding: 22px; box-shadow: 0 12px 34px rgba(0,0,0,.08); }
+.mood-media-heading > div { display:flex; align-items:center; gap:11px; color:var(--accent); }
+.mood-media-heading h3 { margin:0; color:var(--text); font-size:17px; font-weight:750; }
+.mood-media-heading p { margin:7px 0 0; color:var(--muted); font-size:13px; line-height:1.8; }
+.mood-camera-stage { margin-top:18px; min-height:260px; display:grid; place-items:center; overflow:hidden; border:1px solid color-mix(in srgb,var(--line) 75%,transparent); border-radius:18px; background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--accent) 7%,#101014),#08080b 72%); }
+.mood-camera-placeholder { max-width:420px; padding:28px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:12px; }
+.mood-camera-placeholder > span { display:grid; place-items:center; width:68px; height:68px; border-radius:20px; color:var(--accent); background:color-mix(in srgb,var(--accent) 12%,var(--surface-2)); border:1px solid color-mix(in srgb,var(--accent) 20%,var(--line)); }
+.mood-camera-placeholder strong { color:var(--text); font-size:14px; }
+.mood-camera-placeholder p { margin:0; color:var(--muted); font-size:12px; line-height:1.9; }
+.mood-camera-stage.is-live { padding:14px; }
+.mood-camera-live { width:100%; margin:0; }
+.mood-camera-live video { max-height:390px; width:100%; aspect-ratio:16/9; object-fit:contain; }
+.mood-camera-actions { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px; }
+.mood-camera-actions .btn { min-height:52px; border-radius:14px; font-weight:700; }
+.mood-photo-upload { margin:0; max-width:none; }
+.mood-photo-upload:not(.has-photo) { height:0; overflow:hidden; }
+.mood-photo-preview { margin-top:14px; }
+.mood-audio-panel { background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 5%,var(--surface-2)),var(--surface-2) 60%); }
+.mood-audio-actions { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px; }
+.mood-audio-actions .btn { min-height:50px; border-radius:14px; font-weight:700; }
+.mood-audio-preview { margin-top:16px; background:var(--surface); }
+.mood-audio-preview audio { flex:1; min-width:180px; }
+@media(max-width:560px) { .mood-camera-panel,.mood-audio-panel { padding:16px; } .mood-camera-stage { min-height:210px; } .mood-camera-actions,.mood-audio-actions { grid-template-columns:1fr; } }
+
+/* Balanced desktop media pair; stack naturally on narrow screens. */
+.mood-media-tools {
+  width: min(100%, 1120px);
+  max-width: 1120px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 20px;
+}
+.mood-camera-panel, .mood-audio-panel { min-width: 0; height: 100%; }
+.mood-media-heading { min-height: 66px; }
+.mood-camera-stage { min-height: 220px; }
+.mood-camera-live video { max-height: 260px; }
+.mood-camera-actions, .mood-audio-actions { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+.mood-camera-actions .btn, .mood-audio-actions .btn { min-width: 0; padding-inline: 12px; white-space: normal; }
+.mood-audio-preview { min-width: 0; }
+.mood-audio-preview audio { min-width: 0; width: 100%; flex-basis: 100%; }
+@media (max-width: 760px) {
+  .mood-media-tools { grid-template-columns: minmax(0,1fr); max-width: 620px; gap: 16px; }
+  .mood-media-heading { min-height: 0; }
+}
+@media (max-width: 420px) {
+  .mood-camera-actions, .mood-audio-actions { grid-template-columns: minmax(0,1fr); }
+}
+
+/* Final balance pass: widen the complete mood chooser and give voice input
+   a matching visual stage so the two desktop cards feel equally substantial. */
+.mood-selector { max-width: 1180px; }
+.mood-media-tools { max-width: 1140px; width: 100%; gap: 22px; }
+.mood-camera-panel, .mood-audio-panel { display:flex; flex-direction:column; min-width:0; }
+.mood-camera-stage, .mood-audio-stage { min-height: 238px; flex:1 0 238px; }
+.mood-audio-stage { margin-top:18px; padding:24px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:12px; overflow:hidden; border:1px solid color-mix(in srgb,var(--line) 75%,transparent); border-radius:18px; background:radial-gradient(ellipse at 50% 42%,color-mix(in srgb,var(--accent) 9%,#101014),#08080b 72%); }
+.mood-audio-orb { width:68px; height:68px; display:grid; place-items:center; border-radius:20px; color:var(--accent); background:color-mix(in srgb,var(--accent) 12%,var(--surface-2)); border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line)); }
+.mood-audio-stage strong { color:var(--text); font-size:14px; }
+.mood-audio-stage p { max-width:360px; margin:0; color:var(--muted); font-size:12px; line-height:1.9; }
+.mood-audio-stage.is-recording .mood-audio-orb { color:var(--accent); background:color-mix(in srgb,var(--accent) 20%,var(--surface-2)); border-color:var(--accent); box-shadow:0 0 0 9px color-mix(in srgb,var(--accent) 10%,transparent),0 0 35px color-mix(in srgb,var(--accent) 24%,transparent); }
+.mood-recording-pulse { display:flex; height:22px; align-items:center; gap:4px; }
+.mood-recording-pulse i { display:block; width:3px; height:7px; border-radius:5px; background:var(--accent); animation:mood-wave .8s ease-in-out infinite alternate; }
+.mood-recording-pulse i:nth-child(2n) { animation-delay:.18s; height:15px; } .mood-recording-pulse i:nth-child(3n) { animation-delay:.32s; height:20px; }
+@keyframes mood-wave { to { transform:scaleY(.45); opacity:.65; } }
+.mood-camera-actions, .mood-audio-actions { margin-top:16px; }
+@media(max-width:760px) { .mood-selector { max-width:100%; } .mood-media-tools { max-width:620px; } .mood-camera-stage,.mood-audio-stage { min-height:210px; flex-basis:210px; } }
+@media(prefers-reduced-motion:reduce) { .mood-recording-pulse i { animation:none; } }
+
+/* Mood analysis feedback / privacy panel */
+.mood-ai-feedback{width:100%;margin-top:1.25rem;padding:1.25rem;border:1px solid var(--border,rgba(255,255,255,.12));border-radius:1.2rem;background:color-mix(in srgb,var(--surface, #17171f) 88%,var(--accent) 12%);display:grid;gap:1rem}
+.mood-ai-heading{display:flex;align-items:flex-start;gap:.75rem;color:var(--accent)}.mood-ai-heading h3{margin:0;color:var(--text,inherit)}.mood-ai-heading p,.mood-ai-result p{margin:.35rem 0 0;color:var(--muted, #a4a4b2);font-size:.9rem;line-height:1.7}
+.mood-ai-actions,.mood-ai-result-actions{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}.mood-ai-actions .btn{flex:1;min-width:190px}
+.mood-ai-status{display:flex;align-items:center;gap:.65rem;padding:.8rem 1rem;border-radius:.8rem;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--text,inherit)}.mood-ai-spinner{width:18px;height:18px;border:2px solid color-mix(in srgb,var(--accent) 28%,transparent);border-top-color:var(--accent);border-radius:50%;animation:mood-ai-spin .8s linear infinite}@keyframes mood-ai-spin{to{transform:rotate(360deg)}}
+.mood-ai-result{padding:1rem;border-radius:.9rem;background:color-mix(in srgb,var(--accent) 8%,transparent);border:1px solid color-mix(in srgb,var(--accent) 25%,transparent)}.mood-ai-result>strong{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}.mood-ai-preview-tag{font-size:.72rem;font-weight:500;padding:.2rem .55rem;border-radius:999px;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}.mood-ai-mood-options{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}.mood-ai-mood{border:1px solid var(--border,rgba(255,255,255,.15));border-radius:999px;background:transparent;color:inherit;padding:.55rem .9rem;cursor:pointer}.mood-ai-mood.active{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)}.mood-ai-result-actions span{font-size:.85rem;color:var(--muted,#aaa)}.mood-privacy{border-top:1px solid var(--border,rgba(255,255,255,.12));padding-top:.8rem;color:var(--muted,#aaa);font-size:.88rem}.mood-privacy summary{cursor:pointer;color:var(--text,inherit);font-weight:600}.mood-privacy p{line-height:1.8;margin:.7rem 0 0}
+@media(max-width:600px){.mood-ai-feedback{padding:1rem}.mood-ai-actions .btn{width:100%;min-width:0}.mood-ai-result-actions{align-items:flex-start;flex-direction:column}}
