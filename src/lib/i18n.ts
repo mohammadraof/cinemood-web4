@@ -4,6 +4,32 @@ import { initReactI18next } from "react-i18next";
 const resources = {
   fa: {
     translation: {
+      chat: {
+        dialogLabel: "گفت‌وگوی سینمود",
+        title: "همراه سینمایی تو",
+        status: "برای کشف فیلم آماده‌ایم",
+        close: "بستن گفت‌وگو",
+        open: "باز کردن گفت‌وگو",
+        launcherLabel: "پیدا کردن فیلم",
+        eyebrow: "یک گفت‌وگوی سینمایی",
+        welcomeTitle: "امشب چه قصه‌ای به دلت می‌شینه؟",
+        welcomeDescription:
+          "از حال‌وهوات بگو یا یکی از شروع‌های پیشنهادی رو انتخاب کن.",
+        startersLabel: "از اینجا شروع کن",
+        starters: {
+          tonight: "برای امشب فیلم پیدا کن",
+          mood: "بر اساس حال من پیشنهاد بده",
+          emotional: "یه فیلم عمیق و احساسی می‌خوام",
+          similar: "شبیه فیلم‌های موردعلاقه‌م",
+        },
+        demoNote: "نسخه‌ی نمایشی؛ هوش مصنوعی هنوز متصل نیست.",
+        inputPlaceholder: "دنبال چه جور فیلمی هستی؟",
+        inputLabel: "پیام شما",
+        send: "ارسال پیام",
+        demoReply:
+          "پیامت رو دریافت کردم. پاسخ‌گویی هوشمند هنوز فعال نیست؛ برای دیدن پیشنهادهای فعلی می‌تونی حال‌وهوات رو انتخاب کنی.",
+        moodLink: "انتخاب حال‌وهوا",
+      },
       nav: {
         home: "خانه",
         movies: "فیلم‌ها",
@@ -124,11 +150,81 @@ const resources = {
         selectedStatus: "حال «{{mood}}» انتخاب شد",
         noSelection: "هنوز حالی انتخاب نشده",
         submit: "پیشنهاد فیلم‌های من",
+        uploadPhoto: "تصویر خودت رو بارگذاری کن",
+        uploadPhotoHint: "اختیاری · JPG، PNG یا WebP",
+        choosePhoto: "انتخاب تصویر",
+        changePhoto: "تغییر تصویر",
+        removePhoto: "حذف تصویر",
+        photoSelected: "تصویر انتخاب شد",
+        photoPreview: "پیش‌نمایش تصویر انتخاب‌شده",
+        openCamera: "باز کردن دوربین",
+        closeCamera: "بستن دوربین",
+        cameraPreview: "پیش‌نمایش دوربین",
+        faceMoodTitle: "تشخیص حس از چهره",
+        faceMoodDescription: "دوربین را روشن کن یا یک تصویر سلفی انتخاب کن.",
+        cameraStageTitle: "تصویرت اینجا نمایش داده می‌شود",
+        cameraStageDescription:
+          "برای شروع، دوربین را روشن کن یا تصویر دلخواهت را بارگذاری کن.",
+        voiceDescription:
+          "صدایت را ضبط کن یا یک فایل صوتی انتخاب کن تا تجربه‌ات کامل‌تر شود.",
+        takePhoto: "گرفتن عکس",
+        cameraDenied: "دسترسی به دوربین ممکن نشد؛ اجازه مرورگر را بررسی کن.",
+        voiceInput: "تشخیص حس از صدا",
+        audioStageTitle: "آماده دریافت صدای شما",
+        audioStageDescription:
+          "یک فایل صوتی بارگذاری کنید یا ضبط صدا را شروع کنید.",
+        recordingNow: "در حال ضبط صدای شما…",
+        recordingHint: "وقتی تمام شد، دکمه توقف ضبط را بزنید.",
+        audioReady: "فایل صوتی آماده است",
+        audioReadyHint: "می‌توانید آن را پخش کنید یا فایل دیگری جایگزین کنید.",
+        uploadAudio: "بارگذاری فایل صوتی",
+        recordVoice: "ضبط صدا",
+        stopRecording: "پایان ضبط",
+        micDenied: "دسترسی به میکروفون ممکن نشد؛ اجازه مرورگر را بررسی کن.",
+        removeAudio: "حذف صوت",
+        analysisNoInput:
+          "ابتدا یک تصویر یا فایل صوتی انتخاب کنید یا ضبط انجام دهید.",
+        analysisFailed: "تحلیل انجام نشد؛ دوباره تلاش کنید.",
+        analysisTimeout:
+          "زمان مجاز تحلیل به پایان رسید. لطفاً دوباره تلاش کنید.",
+        connectionFailed:
+          "ارتباط با سرور برقرار نشد. لطفاً از فعال بودن سرور هوش مصنوعی مطمئن شوید.",
+        imageTooLarge: "حجم تصویر باید کمتر از ۱۵ مگابایت باشد.",
+        invalidImage: "لطفاً یک فایل تصویر معتبر انتخاب کنید.",
+        invalidAudio: "لطفاً یک فایل صوتی معتبر انتخاب کنید.",
+        audioTooLarge: "حجم فایل صوتی باید کمتر از ۳۰ مگابایت باشد.",
         yourChoice: "انتخاب تو: {{mood}}",
         resultsTitleStart: "این فیلم‌ها به حال تو",
         resultsTitleHighlight: "میان",
         resultsDescription:
           "پیشنهادها بر اساس برچسب حال فیلم‌ها و امتیاز آن‌ها مرتب شده‌اند.",
+        aiTitle: "تحلیل هوشمند احساس",
+        aiDescription:
+          "با تحلیل تصویر چهره یا فایل صوتی، مدل درصد هر یک از پنج حالت را برآورد می‌کند.",
+        analyzeFace: "تحلیل تصویر / چهره",
+        analyzeVoice: "تحلیل صوت",
+        analyzingFace: "در حال تحلیل چهره…",
+        analyzingVoice: "در حال تحلیل صوت…",
+        detectedEmotion: "احساس تشخیص‌داده‌شده",
+        previewTag: "پیش‌نمایش رابط · مدل متصل نیست",
+        previewExplanation:
+          "نتیجه نمونه برای نمایش جریان تأیید/اصلاح است؛ تشخیص واقعی پس از اتصال API ارائه می‌شود.",
+        probabilityExplanation:
+          "درصدها بر اساس خروجی مدل هستند و لزوماً احساس واقعی فرد را اثبات نمی‌کنند.",
+        emotionProbabilities: "احتمال هر یک از حالت‌های احساسی",
+        modelUnavailable:
+          "نشانی سرویس هوش مصنوعی تنظیم نشده است. برای اجرای محلی، سرور پایتون را اجرا کنید.",
+        invalidModelResponse:
+          "پاسخ مدل معتبر نیست یا ساختار خروجی آن با وب‌سایت هماهنگ نیست.",
+        audioConversionFailed:
+          "مرورگر نتوانست فایل صوتی را برای مدل آماده کند. لطفاً یک فایل WAV انتخاب کنید.",
+        confirmEmotion: "تأیید احساس",
+        confirmedMessage:
+          "احساس تأیید شد؛ می‌توانید پیشنهاد فیلم‌ها را ببینید.",
+        correctionHint: "اگر نتیجه درست نیست، حس مناسب را انتخاب و تأیید کنید.",
+        privacyTitle: "حریم خصوصی و نگه‌داری داده‌ها",
+        privacyDescription:
+          "برای تحلیل واقعی، تصویر یا صوت انتخاب‌شده به سرویس مدل پایتونِ تنظیم‌شده ارسال می‌شود. در اجرای محلی، این سرویس روی همین رایانه اجرا می‌شود. این برنامه فایل‌ها را در رابط وب به‌صورت دائمی ذخیره نمی‌کند؛ پیش از استفاده از سرویس میزبانی‌شده، سیاست حریم خصوصی آن را بررسی کنید.",
         reset: "انتخاب دوباره",
         noResults:
           "برای این حال فعلاً فیلمی پیدا نشد. یک حال دیگر را امتحان کن.",
@@ -217,6 +313,32 @@ const resources = {
   },
   en: {
     translation: {
+      chat: {
+        dialogLabel: "CineMood conversation",
+        title: "Your movie companion",
+        status: "Ready to explore movies",
+        close: "Close conversation",
+        open: "Open conversation",
+        launcherLabel: "Find a movie",
+        eyebrow: "A little movie talk",
+        welcomeTitle: "What kind of story fits tonight?",
+        welcomeDescription:
+          "Tell us how you're feeling, or choose a suggested starting point.",
+        startersLabel: "TRY ONE OF THESE",
+        starters: {
+          tonight: "Help me find a movie for tonight",
+          mood: "Recommend a movie based on my mood",
+          emotional: "I want something emotionally powerful",
+          similar: "Suggest a movie similar to my favorites",
+        },
+        demoNote: "Demo experience. AI is not connected yet.",
+        inputPlaceholder: "What kind of movie are you looking for?",
+        inputLabel: "Your message",
+        send: "Send message",
+        demoReply:
+          "Thanks for sharing. Smart replies aren't active yet. You can choose your mood to explore the recommendations currently available.",
+        moodLink: "Choose a mood",
+      },
       nav: {
         home: "Home",
         movies: "Movies",
@@ -336,11 +458,81 @@ const resources = {
         selectedStatus: "{{mood}} mood selected",
         noSelection: "No mood selected yet",
         submit: "Find My Movies",
+        uploadPhoto: "Upload your photo",
+        uploadPhotoHint: "Optional · JPG, PNG or WebP",
+        choosePhoto: "Choose image",
+        changePhoto: "Change image",
+        removePhoto: "Remove image",
+        photoSelected: "Image selected",
+        photoPreview: "Selected image preview",
+        openCamera: "Open camera",
+        closeCamera: "Close camera",
+        cameraPreview: "Camera preview",
+        faceMoodTitle: "Understand mood from your face",
+        faceMoodDescription: "Turn on your camera or choose a selfie.",
+        cameraStageTitle: "Your preview appears here",
+        cameraStageDescription:
+          "Start the camera or upload an image to continue.",
+        voiceDescription:
+          "Record your voice or choose an audio file to enrich your experience.",
+        takePhoto: "Take photo",
+        cameraDenied:
+          "Could not access the camera. Check your browser permission.",
+        voiceInput: "Mood detection from voice",
+        audioStageTitle: "Ready for your voice",
+        audioStageDescription: "Upload an audio file or start recording.",
+        recordingNow: "Recording your voice…",
+        recordingHint: "Press stop when you are finished.",
+        audioReady: "Audio is ready",
+        audioReadyHint: "Preview it or replace it with another recording.",
+        uploadAudio: "Upload audio",
+        recordVoice: "Record voice",
+        stopRecording: "Stop recording",
+        micDenied:
+          "Could not access the microphone. Check your browser permission.",
+        removeAudio: "Remove audio",
+        analysisNoInput: "Choose an image or audio file, or record one first.",
+        analysisFailed: "Analysis could not be completed. Please try again.",
+        analysisTimeout: "Analysis timed out. Please try again.",
+        connectionFailed:
+          "Could not connect to the server. Please make sure the AI server is running.",
+        imageTooLarge: "Image size must be under 15 MB.",
+        invalidImage: "Please choose a valid image file.",
+        invalidAudio: "Please choose a valid audio file.",
+        audioTooLarge: "Audio file size must be under 30 MB.",
         yourChoice: "Your choice: {{mood}}",
         resultsTitleStart: "Movies that",
         resultsTitleHighlight: "match your mood",
         resultsDescription:
           "Recommendations are sorted by their mood tags and movie ratings.",
+        aiTitle: "Smart Emotion Analysis",
+        aiDescription:
+          "Analyze a face image or audio file to estimate the percentage of each of the five emotions.",
+        analyzeFace: "Analyze Image / Face",
+        analyzeVoice: "Analyze Audio",
+        analyzingFace: "Analyzing face…",
+        analyzingVoice: "Analyzing audio…",
+        detectedEmotion: "Detected emotion",
+        previewTag: "UI preview · Model not connected",
+        previewExplanation:
+          "This sample demonstrates the confirm/correct flow. Real detection will be available after the API is connected.",
+        probabilityExplanation:
+          "Percentages are model outputs and do not necessarily prove a person's actual feelings.",
+        emotionProbabilities: "Probabilities for each emotion",
+        modelUnavailable:
+          "The AI service URL is not configured. For local use, start the Python model server.",
+        invalidModelResponse:
+          "The model response is invalid or its output format does not match the website.",
+        audioConversionFailed:
+          "The browser could not prepare this audio file for the model. Please choose a WAV file.",
+        confirmEmotion: "Confirm emotion",
+        confirmedMessage:
+          "Emotion confirmed. You can explore movie recommendations.",
+        correctionHint:
+          "If this is incorrect, choose the right mood and confirm it.",
+        privacyTitle: "Privacy and data retention",
+        privacyDescription:
+          "For real analysis, the selected image or audio is sent to the configured Python model service. In local development, that service runs on this computer. The web interface does not permanently store the files; review the privacy policy of any hosted model service before using it.",
         reset: "Choose Again",
         noResults:
           "No movies found for this mood yet. Try choosing another one.",

@@ -33,12 +33,6 @@ export default function MoodPicker({ value, onChange }: MoodPickerProps) {
             })}
           </b>
 
-          <small>
-            {t(`moodDescriptions.${m.key}`, {
-              defaultValue: m.description,
-            })}
-          </small>
-
           <span className="mood-check" aria-hidden="true">
             {value === m.key ? "✓" : "+"}
           </span>

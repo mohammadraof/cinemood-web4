@@ -12,6 +12,7 @@ import moviesData from "./data/movies.json";
 import "./lib/i18n";
 import type { Movie, Mood } from "./types";
 import Footer from "./components/Footer";
+import ChatWidget from "./components/ChatWidget";
 import {
   getFavorites,
   saveFavorites,
@@ -185,6 +186,7 @@ function App() {
       )}
 
       {!loading && <Footer />}
+      <ChatWidget />
     </div>
   );
 }

@@ -1,8 +1,28 @@
-node_modules
-dist
+
+# Frontend dependencies and build output
+node_modules/
+dist/
+
+# Python virtual environments and cache
+ai-backend/.venv/
+ai-backend/venv/
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
 .env
-.env.local
-*.local
-*.tsbuildinfo
+.env.*
+!.env.example
+
+# Editor and operating system files
+.vscode/
+.idea/
 .DS_Store
 Thumbs.db
+
+# Root Python virtual environment
+.venv/
+
+# Local and TypeScript build files
+*.local
+*.tsbuildinfo

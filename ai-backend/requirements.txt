@@ -1,0 +1,8 @@
+Flask>=3.0,<4
+flask-cors>=4.0,<6
+tensorflow>=2.16,<2.22
+numpy>=1.26,<3
+opencv-python-headless>=4.9,<5
+matplotlib>=3.8,<4
+librosa>=0.10.2,<1
+Pillow>=10,<13
